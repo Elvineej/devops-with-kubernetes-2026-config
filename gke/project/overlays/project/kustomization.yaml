@@ -1,11 +1,17 @@
-# Exercise 3.5 — the main branch deploys into the project namespace.
-# The CI workflow runs:
-#   kustomize edit set image \
-#     europe-north1-docker.pkg.dev/PROJECT_ID/dwk/todo-app=...:$SHA \
-#     (and the same for todo-backend and todo-cron)
+# The original project environment follows each main branch build.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: project
 resources:
   - ../../base
   - ../../backup
+images:
+  - name: TODO_APP_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
+    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+  - name: TODO_BACKEND_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
+    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+  - name: TODO_CRON_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
+    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
