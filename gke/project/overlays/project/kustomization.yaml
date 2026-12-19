@@ -3,15 +3,15 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: project
 resources:
-  - ../../base
-  - ../../backup
+- ../../base
+- ../../backup
 images:
-  - name: TODO_APP_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
-    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
-  - name: TODO_BACKEND_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
-    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
-  - name: TODO_CRON_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
-    newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+- name: TODO_APP_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
+  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
+- name: TODO_BACKEND_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
+  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
+- name: TODO_CRON_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
+  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
