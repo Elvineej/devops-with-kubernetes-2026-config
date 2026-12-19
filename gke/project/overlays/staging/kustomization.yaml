@@ -8,13 +8,13 @@ resources:
 images:
 - name: TODO_APP_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
-  newTag: 2a75fa3aecf9e25aca31bd4c06926d70764996c0
+  newTag: db4d859a8fb4f1c5304c41241da1baea62092cee
 - name: TODO_BACKEND_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
-  newTag: 2a75fa3aecf9e25aca31bd4c06926d70764996c0
+  newTag: db4d859a8fb4f1c5304c41241da1baea62092cee
 - name: TODO_CRON_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
-  newTag: 2a75fa3aecf9e25aca31bd4c06926d70764996c0
+  newTag: db4d859a8fb4f1c5304c41241da1baea62092cee
 - name: todo-broadcaster
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-broadcaster
   newTag: "4.6"
