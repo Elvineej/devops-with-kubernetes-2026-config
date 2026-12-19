@@ -3,33 +3,33 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: project-staging
 resources:
-  - ../../base
-  - ../../broadcaster
+- ../../base
+- ../../broadcaster
 images:
-  - name: TODO_APP_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
-    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
-  - name: TODO_BACKEND_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
-    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
-  - name: TODO_CRON_IMAGE
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
-    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
-  - name: todo-broadcaster
-    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-broadcaster
-    newTag: "4.6"
+- name: TODO_APP_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
+  newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+- name: TODO_BACKEND_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
+  newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+- name: TODO_CRON_IMAGE
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
+  newTag: d5fb0c2162cacc467b07b46ad6b9750f5c4e6435
+- name: todo-broadcaster
+  newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-broadcaster
+  newTag: "4.6"
 patches:
-  - target:
-      kind: Deployment
-      name: todo-backend
-    patch: |
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: { name: NATS_URL, value: "nats://my-nats.nats:4222" }
-  - target:
-      kind: Deployment
-      name: todo-broadcaster
-    patch: |
-      - op: replace
-        path: /spec/template/spec/containers/0/env/0
-        value: { name: GENERIC_WEBHOOK_URL, value: "" }
+- patch: |
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value: { name: NATS_URL, value: "nats://my-nats.nats:4222" }
+  target:
+    kind: Deployment
+    name: todo-backend
+- patch: |
+    - op: replace
+      path: /spec/template/spec/containers/0/env/0
+      value: { name: GENERIC_WEBHOOK_URL, value: "" }
+  target:
+    kind: Deployment
+    name: todo-broadcaster
