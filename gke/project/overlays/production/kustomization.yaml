@@ -1,0 +1,29 @@
+# Exercise 4.9 — production overlay. Broadcaster forwards to the real service.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: project-production
+resources:
+  - ../../base
+  - ../../broadcaster
+  - ../../backup
+images:
+  - name: TODO_APP_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
+    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
+  - name: TODO_BACKEND_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
+    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
+  - name: TODO_CRON_IMAGE
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
+    newTag: eca3bc4c5fb5bd68baf10b53bdc300d24296755a
+  - name: todo-broadcaster
+    newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-broadcaster
+    newTag: "4.6"
+patches:
+  - target:
+      kind: Deployment
+      name: todo-backend
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: NATS_URL, value: "nats://my-nats.nats:4222" }
