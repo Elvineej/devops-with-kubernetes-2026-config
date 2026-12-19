@@ -8,10 +8,10 @@ resources:
 images:
 - name: TODO_APP_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-app
-  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
+  newTag: d2d99fd5d6b4370db6b8c0e4e3bb04f3b227bd8e
 - name: TODO_BACKEND_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-backend
-  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
+  newTag: d2d99fd5d6b4370db6b8c0e4e3bb04f3b227bd8e
 - name: TODO_CRON_IMAGE
   newName: europe-north1-docker.pkg.dev/sublime-amp-279916/dwk/todo-cron
-  newTag: d75b1d0c70c71995b3f61fe819b22f12337c5ac3
+  newTag: d2d99fd5d6b4370db6b8c0e4e3bb04f3b227bd8e
